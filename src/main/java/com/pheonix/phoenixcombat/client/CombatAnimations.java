@@ -59,12 +59,12 @@ public final class CombatAnimations {
         }
     }
 
-    @SubscribeEvent
-    public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
-        Fix player entity type in animation event
-        if (entity == null) return;
+   @SubscribeEvent
+public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
+    PlayerEntity entity = event.getPlayer();
+    if (entity == null) return;
 
-        PlayerModel<?> model = event.getRenderer().getEntityModel();
+    PlayerModel<?> model = event.getRenderer().getEntityModel();
         boolean localPlayer = entity == net.minecraft.client.Minecraft.getInstance().player;
 
         if (localPlayer && guarding) {
