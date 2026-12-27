@@ -61,7 +61,7 @@ public final class CombatAnimations {
 
     @SubscribeEvent
     public static void onRenderPlayer(RenderPlayerEvent.Pre event) {
-        PlayerEntity entity = event.getEntity();
+        Fix player entity type in animation event
         if (entity == null) return;
 
         PlayerModel<?> model = event.getRenderer().getEntityModel();
